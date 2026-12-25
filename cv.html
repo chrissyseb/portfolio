@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christine Sebastian — CV</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root{
+    --paper:#F7F6F1; --ink:#101014; --cobalt:#1F36FF; --butter:#FFE45C; --mute:#55555c;
+    --f-disp:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --f-mono:"IBM Plex Mono","DejaVu Sans Mono",monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:#fff;color:var(--ink);font-family:var(--f-disp);font-size:9.1pt;line-height:1.31;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .page{width:210mm;min-height:297mm;margin:0 auto;background:var(--paper);padding:9mm 12mm 6mm;display:flex;flex-direction:column}
+  a{color:var(--ink);text-decoration:none;border-bottom:.6px solid var(--cobalt)}
+
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.2px solid var(--ink);padding-bottom:7px}
+  header h1{margin:0;font-size:24pt;font-weight:900;letter-spacing:-.03em;line-height:.92;text-transform:uppercase}
+  header h1 span{color:var(--cobalt)}
+  header .role{margin:3px 0 0;font-size:10.2pt;font-weight:600}
+  header .contact{font-family:var(--f-mono);font-size:7.4pt;line-height:1.55;text-align:right;white-space:nowrap}
+  header .contact b{font-weight:500;color:var(--cobalt)}
+
+  .pillrow{display:flex;gap:6px;margin:8px 0 9px;flex-wrap:wrap}
+  .pill{font-family:var(--f-mono);font-size:7pt;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:2.5px 8px}
+  .pill.fill{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .cols{display:grid;grid-template-columns:1.62fr 1fr;gap:0 8mm;flex:1}
+  h2{font-family:var(--f-mono);font-size:7.4pt;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:7px 0 3px;padding-bottom:2px;border-bottom:1.2px solid var(--ink);display:flex;justify-content:space-between}
+  h2:first-child{margin-top:0}
+  p{margin:0 0 4px}
+  .lead{font-size:9.8pt;line-height:1.42}
+
+  .job{margin-bottom:7px}
+  .job .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+  .job .co{font-weight:800;font-size:10.4pt;letter-spacing:-.01em}
+  .job .when{font-family:var(--f-mono);font-size:7pt;color:var(--mute);white-space:nowrap}
+  .job .title{font-weight:600;font-size:9pt}
+  ul{margin:2px 0 0;padding:0;list-style:none}
+  li{position:relative;padding-left:10px;margin-bottom:2.2px}
+  li::before{content:"";position:absolute;left:0;top:.52em;width:4px;height:4px;background:var(--cobalt)}
+
+  .proj{margin-bottom:3.5px}
+  .proj b{font-weight:750}
+  .proj .u{font-family:var(--f-mono);font-size:7.2pt;color:var(--cobalt);border:0}
+
+  .side h2{margin-top:0}
+  .side h2 + *{margin-top:0}
+  .stack{margin:0 0 5px}
+  .stack b{display:block;font-size:7pt;font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.09em;color:var(--mute);font-weight:500;margin:3px 0 1px}
+  .stack span{font-size:8.9pt}
+
+  .edu{margin-bottom:4px}
+  .edu b{display:block;font-weight:750;font-size:9.3pt}
+  .edu span{font-size:8.6pt;color:var(--mute)}
+
+  .stat{display:flex;gap:6px;margin:3px 0 6px}
+  .stat div{flex:1;border:1.2px solid var(--ink);background:#fff;padding:4px 5px}
+  .stat b{display:block;font-size:13pt;font-weight:900;line-height:1;color:var(--cobalt)}
+  .stat span{font-size:6.9pt;line-height:1.2;display:block;margin-top:1px}
+
+  footer{margin-top:7px;border-top:1.2px solid var(--ink);padding-top:4px;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:6.9pt;color:var(--mute)}
+  .hl{background:linear-gradient(transparent 60%, var(--butter) 60%)}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <h1>Christine<br>Sebastian<span>.</span></h1>
+      <p class="role">Founder, Thinking Hack Education &amp; Thinking Hack Solutions</p>
+    </div>
+    <div class="contact">
+      <b>EMAIL</b> christinefrancessebastian@gmail.com<br>
+      <b>GITHUB</b> github.com/chrissyseb<br>
+      <b>PORTFOLIO</b> chrissyseb.vercel.app<br>
+      <b>WEB</b> thinking-hack.vercel.app<br>
+      <b>LOCATION</b> Singapore · UTC+8 · remote<br>
+      <b>PHONE</b> +65 9003 0002
+    </div>
+  </header>
+
+  <div class="pillrow">
+    <span class="pill fill">Open to work</span>
+    <span class="pill">Full-stack &amp; AI</span>
+    <span class="pill">Video &amp; content</span>
+    <span class="pill">Copy &amp; research</span>
+    <span class="pill">Ops &amp; automation</span>
+  </div>
+
+  <div class="cols">
+    <main>
+      <h2>Profile</h2>
+      <p class="lead">I build web apps, produce video, write copy and run the systems behind them. I founded <b>Thinking Hack Education</b>, a Singapore tuition agency I have run for over a decade, and <b>Thinking Hack Solutions</b>, which builds websites, apps and AI tools for small businesses. Eleven sites I built and shipped are live on Vercel, and every claim on my portfolio is something you can open and check. <span class="hl">I direct an in-house AI agent for the heavy lifting, set the brief, review every output and sign off.</span></p>
+
+      <h2>Experience</h2>
+      <div class="job">
+        <div class="top"><span class="co">Thinking Hack Education</span><span class="when">10+ years · Singapore</span></div>
+        <div class="title">Founder &amp; Exam Preparation Specialist</div>
+        <ul>
+          <li>Grew a one-to-one practice into a tuition agency covering P1 to JC; now mentoring <b>56 students</b> across P6, S4 and J2. Students have come from 36 schools, including Raffles Institution, Hwa Chong, ACS (Independent) and NUS High.</li>
+          <li>Built the teaching systems the agency sells: the BUG Method (PSLE English), Model Drawing into Heuristics (PSLE Maths), PEEL Essay Architecture (O-Level English), the SBCS Skill Toolkit (Humanities) and Data Decoding (Geography).</li>
+          <li>2025 results: PSLE English 98% AL1/AL2 · PSLE Maths 100% AL1/AL2 · O-Level English 98% A1 · Humanities and Literature 100% A1 · A-Level GP 98% A/B.</li>
+          <li>Built and shipped the company's digital arm: the website, parent tools, exam-notes packs, online practice and the <b>VocaBobby</b> 3D English game.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <div class="top"><span class="co">Thinking Hack Solutions (TH.S)</span><span class="when">Singapore</span></div>
+        <div class="title">Founder · web, apps and AI systems for small businesses</div>
+        <ul>
+          <li>Builds and ships client-facing sites, apps and automations end to end: design, code, copy, deploy and uptime checks.</li>
+          <li>Runs the delivery pipeline behind 11 live production sites on Vercel, plus self-hosted services on Linux (systemd, nginx, cron, Tailscale).</li>
+        </ul>
+      </div>
+
+      <h2>Selected projects <span style="font-family:var(--f-mono);font-size:6.8pt;letter-spacing:0;text-transform:none;font-weight:400;color:var(--mute)">all live — click and check</span></h2>
+      <div class="proj"><b>VocaBobby</b> — 3D English learning game for Singapore primary students: boss battles, pets, spaced-repetition word gates, parent reports, PSLE edition. <a class="u" href="https://vocabbobby.vercel.app">vocabbobby.vercel.app</a></div>
+      <div class="proj"><b>Thinking Hack Education</b> — tuition agency site with specialists, subjects, rates, fee calculator, parent tools (PSLE AL / L1R5 calculators) and resources. <a class="u" href="https://thinking-hack-education.vercel.app/">thinking-hack-education.vercel.app</a></div>
+      <div class="proj"><b>ThinkAI Build</b> — AI course that takes a beginner from idea to a working, payable app, with mini projects and quizzes. <a class="u" href="https://thinkai-build.vercel.app/">thinkai-build.vercel.app</a></div>
+      <div class="proj"><b>Miss Christine</b> — exam-preparation site with results, teaching method, rates, fee calculator and checkout. <a class="u" href="https://miss-christine.vercel.app/">miss-christine.vercel.app</a></div>
+      <div class="proj"><b>TH.E Anywhere</b> — English practice and exam-notes tools; <b>EssayLab</b> — essay marking for Singapore students. <a class="u" href="https://the-anywhere.vercel.app/">the-anywhere.vercel.app</a> · <a class="u" href="https://essaylab-sg.vercel.app">essaylab-sg.vercel.app</a></div>
+      <div class="proj"><b>Short-form video, made in code</b> — script, voice, visuals, captions and edit (ffmpeg, Manim, TTS): five fact-checked shorts and three edited samples, 1080×1920. <a class="u" href="https://chrissyseb.vercel.app/">see samples</a></div>
+    </main>
+
+    <aside class="side">
+      <h2>Skills</h2>
+      <div class="stack"><b>Languages</b><span>Python · JavaScript / TypeScript · HTML · CSS · PHP · SQL</span></div>
+      <div class="stack"><b>Frameworks</b><span>Next.js · React · FastAPI · Node</span></div>
+      <div class="stack"><b>Ship &amp; run</b><span>Vercel · Git / GitHub · Linux · systemd · nginx · cron · Tailscale · Playwright browser automation</span></div>
+      <div class="stack"><b>AI &amp; automation</b><span>LLM-backed features, RAG search, MCP integrations, OAuth device flow, prompt design, vault-held credentials</span></div>
+      <div class="stack"><b>Video</b><span>ffmpeg · Manim · TTS · captioning · hooks, packaging and short-form editing</span></div>
+      <div class="stack"><b>Writing</b><span>Web and course copy · email · proposals · research with citations</span></div>
+      <div class="stack"><b>Working style</b><span>Tests before hand-off · smallest safe change · plain-English updates · fixed-price or hourly, agreed before work starts</span></div>
+
+      <h2>Education</h2>
+      <div class="edu"><b>LL.B (Hons), Law</b><span>Second Upper Honours (First Division)</span></div>
+      <div class="edu"><b>TESOL</b><span>Higher Distinction</span></div>
+
+      <h2>Numbers</h2>
+      <div class="stat">
+        <div><b>11</b><span>live sites shipped</span></div>
+        <div><b>10+</b><span>years running a business</span></div>
+      </div>
+      <div class="stat">
+        <div><b>56</b><span>current students</span></div>
+        <div><b>100%</b><span>PSLE pass rate, 2026 cohort</span></div>
+      </div>
+
+      <h2>Languages</h2>
+      <p style="font-size:9pt">English · Mandarin · Malay · Bahasa Indonesia</p>
+
+      <h2>Availability</h2>
+      <p style="font-size:9pt">Singapore time (UTC+8), flexible overlap with US, UK and EU hours. First version or first milestone within 24 hours on small jobs; revisions included.</p>
+    </aside>
+  </div>
+
+  <footer>
+    <span>CHRISTINE SEBASTIAN · CV</span>
+    <span>chrissyseb.vercel.app · github.com/chrissyseb</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christine F.S — Portfolio · Thinking Hack Education</title>
+<meta name="description" content="Christine F.S (Chrissy) — founder of Thinking Hack Education and King Sebastian. Web apps, AI, video, copy and automation. Live work, clickable receipts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F6F1;
+    --ink:#101014;
+    --cobalt:#1F36FF;
+    --butter:#FFE45C;
+    --rule:#101014;
+    --f-disp:"Archivo",system-ui,sans-serif;
+    --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--f-disp);font-stretch:87.5%;font-weight:420;
+    font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--butter);color:var(--ink)}
+  a{color:inherit}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+  .mono{font-family:var(--f-mono);font-stretch:100%;font-size:12.5px;letter-spacing:.01em}
+
+  /* ---------- top rail ---------- */
+  .rail{border-bottom:2px solid var(--rule)}
+  .rail .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;align-items:baseline}
+  .rail .id{font-weight:800;font-stretch:112%;letter-spacing:.02em;font-size:15px}
+  .rail .id span{color:var(--cobalt)}
+  .blink{display:inline-block;width:.62em;height:1em;background:var(--cobalt);vertical-align:-.14em;margin-left:.28em;animation:blink 1.15s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- hero ---------- */
+  .hero{border-bottom:2px solid var(--rule);overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:0;padding:0 22px}
+  .hero-left{padding:58px 44px 40px 0;display:flex;flex-direction:column;justify-content:space-between;min-height:560px}
+  .kicker{font-family:var(--f-mono);font-size:12.5px;letter-spacing:.02em;margin:0 0 26px}
+  .kicker b{background:var(--ink);color:var(--paper);padding:2px 7px;font-weight:500}
+  h1{
+    margin:0;font-weight:900;font-stretch:118%;
+    font-size:clamp(52px,8.2vw,116px);line-height:.86;letter-spacing:-.035em;
+    text-transform:uppercase;
+  }
+  h1 .stroke{color:transparent;-webkit-text-stroke:2.2px var(--ink)}
+  h1 .co{color:var(--cobalt)}
+  .hero-sub{margin:34px 0 0;max-width:46ch;font-size:19px;line-height:1.42;font-weight:440}
+  .hero-sub em{font-style:normal;background:linear-gradient(transparent 62%,var(--butter) 62%)}
+  .hero-fields{display:flex;flex-wrap:wrap;gap:0;margin-top:36px;border-top:1.5px solid var(--rule);padding-top:14px}
+  .field{padding-right:26px;margin-right:26px;border-right:1.5px solid var(--rule)}
+  .field dd{white-space:nowrap}
+  .field:last-child{border-right:0;margin-right:0}
+  .field dt{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.62}
+  .field dd{margin:2px 0 0;font-weight:800;font-stretch:105%;font-size:17px}
+
+  .hero-right{background:var(--cobalt);color:var(--paper);position:relative;border-left:2px solid var(--rule);min-height:560px;overflow:hidden}
+  .stamp{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+  }
+  .stamp span{
+    display:block;font-weight:900;font-stretch:100%;font-size:clamp(84px,13vw,168px);line-height:.8;letter-spacing:-.05em;
+    color:transparent;-webkit-text-stroke:2px rgba(247,246,241,.42);
+    transform:rotate(-90deg);white-space:nowrap;text-transform:uppercase;
+  }
+  .photo{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(62%,270px);aspect-ratio:4/5;background:var(--ink);
+    border:2px solid var(--paper);display:grid;place-items:center;box-shadow:14px 14px 0 var(--butter);
+  }
+  .photo .ascii{
+    font-family:var(--f-mono);font-size:clamp(6px,1vw,10px);line-height:1.05;color:var(--butter);white-space:pre;text-align:center;letter-spacing:0;
+  }
+  .photo figcaption{
+    position:absolute;left:10px;bottom:8px;font-family:var(--f-mono);font-size:10.5px;color:var(--paper);opacity:.72;text-align:left;line-height:1.35;
+  }
+  .hero-tag{
+    position:absolute;right:14px;top:14px;background:var(--butter);color:var(--ink);
+    border:2px solid var(--ink);padding:5px 10px;font-family:var(--f-mono);font-size:11.5px;font-weight:500;transform:rotate(3.5deg);
+  }
+
+  /* ---------- role switcher ---------- */
+  .roles{border-bottom:2px solid var(--rule);background:var(--ink);color:var(--paper)}
+  .roles .wrap{padding:26px 22px 28px}
+  .roles .ask{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .roles .ask p{margin:0;font-weight:900;font-stretch:108%;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(22px,3.1vw,36px);line-height:1}
+  .roles .ask .mono{opacity:.7;white-space:nowrap}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px}
+  .tab{
+    font-family:var(--f-mono);font-size:13px;font-weight:500;color:var(--paper);background:transparent;
+    border:1.5px solid rgba(247,246,241,.55);border-radius:999px;padding:10px 18px;cursor:pointer;
+    transition:background .16s,color .16s,border-color .16s,transform .12s;
+  }
+  .tab:hover{border-color:var(--paper)}
+  .tab:active{transform:translateY(1px)}
+  .tab[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--paper)}
+  .tab:focus-visible,.cta:focus-visible,.mail:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+
+  /* ---------- exhibits ---------- */
+  .exhibits{padding:54px 0 18px}
+  .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px;padding-bottom:14px;border-bottom:2px solid var(--rule);margin-bottom:0}
+  .sec-head h2{margin:0;font-size:clamp(30px,4.4vw,52px);font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.92;text-transform:uppercase}
+  .sec-head p{margin:0;max-width:38ch;font-size:15.5px;line-height:1.4;text-align:right}
+  #count{font-family:var(--f-mono);font-weight:500;transition:color .2s}
+  #count.flash{color:var(--cobalt)}
+
+  .exhibit{
+    display:grid;grid-template-columns:64px 1.15fr 1fr;gap:0 28px;
+    padding:26px 0 24px;border-bottom:1.5px solid var(--rule);position:relative;
+    transition:opacity .28s ease,transform .28s ease;
+  }
+  .exhibit.hide{display:none}
+  .exhibit .no{font-family:var(--f-mono);font-size:12.5px;font-weight:500;padding-top:5px}
+  .exhibit .no i{display:block;width:22px;height:3px;background:var(--cobalt);margin-top:8px}
+  .exhibit h3{margin:0 0 8px;font-size:clamp(21px,2.4vw,29px);font-weight:830;font-stretch:106%;letter-spacing:-.022em;line-height:1.05}
+  .exhibit .desc{margin:0;font-size:16px;line-height:1.45;max-width:44ch;opacity:.86}
+  .exhibit .side{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .receipt{
+    font-family:var(--f-mono);font-size:12.5px;line-height:1.55;background:#EFEDE3;border-left:3px solid var(--ink);
+    padding:9px 12px;white-space:pre-wrap;
+  }
+  .receipt b{color:var(--cobalt);font-weight:500}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;border:1.2px solid var(--ink);padding:2px 7px;border-radius:999px}
+  .exhibit.hl .receipt{border-left-color:var(--cobalt)}
+  .exhibit.hl .no i{width:40px}
+
+  /* ---------- manifest ---------- */
+  .manifest{border-top:2px solid var(--rule);margin-top:40px;background:var(--paper)}
+  .manifest .wrap{padding:50px 22px 56px;display:grid;grid-template-columns:1fr 1.25fr;gap:44px}
+  .manifest h2{margin:0 0 14px;font-size:clamp(30px,4.2vw,50px);font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.92;text-transform:uppercase}
+  .manifest .lede{margin:0;max-width:34ch;font-size:16.5px;line-height:1.45}
+  .manifest .lede mark{background:var(--butter);padding:0 3px}
+  .inv{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;border-top:1.5px solid var(--rule)}
+  .inv h4{margin:18px 0 8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;opacity:.65}
+  .inv ul{list-style:none;margin:0;padding:0}
+  .inv li{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(16,16,20,.14);font-size:15.5px;line-height:1.3}
+  .inv li::before{content:"■";color:var(--cobalt);font-size:.62em;transform:translateY(-.15em);flex:none}
+
+  /* ---------- terms + cta ---------- */
+  .closer{border-top:2px solid var(--rule);background:var(--cobalt);color:var(--paper)}
+  .closer .wrap{padding:56px 22px 60px;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .closer h2{margin:0;font-size:clamp(44px,7.4vw,98px);font-weight:900;font-stretch:116%;letter-spacing:-.04em;line-height:.84;text-transform:uppercase}
+  .closer h2 span{display:block;color:var(--butter)}
+  .terms{display:grid;grid-template-columns:1fr;gap:0;border-top:1.5px solid rgba(247,246,241,.5)}
+  .term{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:14px 0;border-bottom:1.5px solid rgba(247,246,241,.5)}
+  .term dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;opacity:.72;padding-top:2px}
+  .term dd{margin:0;font-size:16.5px;line-height:1.4;font-weight:480}
+  .cta-row{margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .cta{
+    display:inline-block;background:var(--butter);color:var(--ink);text-decoration:none;font-weight:900;font-stretch:108%;
+    font-size:19px;padding:14px 22px;border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
+    text-transform:uppercase;letter-spacing:.005em;transition:transform .12s,box-shadow .12s;
+  }
+  .cta.alt{background:var(--paper)}
+  .cta:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .cta:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  .mail{font-family:var(--f-mono);font-size:13px;color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+
+  footer{border-top:2px solid var(--rule);padding:18px 0 26px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--f-mono);font-size:11.5px;line-height:1.5}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr}
+    .hero-left{padding:36px 0 30px;min-height:0}
+    .hero-right{min-height:340px;border-left:0;border-top:2px solid var(--rule)}
+    .stamp span{transform:none;font-size:clamp(70px,17vw,130px)}
+    .manifest .wrap,.closer .wrap{grid-template-columns:1fr;gap:30px}
+    .exhibit{grid-template-columns:42px 1fr;gap:12px 14px}
+    .exhibit .side{grid-column:2}
+    .sec-head{grid-template-columns:1fr}
+    .sec-head p{text-align:left}
+    .inv{grid-template-columns:1fr}
+    .term{grid-template-columns:1fr;gap:4px}
+    .field{padding-right:20px;margin-right:20px;margin-bottom:12px}
+  }
+  @media (max-width:520px){
+    .field{border-right:0;padding-right:0;margin-right:0;width:100%}
+    .tabs{gap:8px}
+    .tab{padding:9px 13px;font-size:12px}
+    .roles .ask .mono{white-space:normal}
+    .roles .ask p:first-child{font-size:26px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+
+  /* ---------- live links + video ---------- */
+  .links{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:4px}
+  .links a{font-family:var(--f-mono);font-size:11.5px;text-decoration:none;border-bottom:1.5px solid var(--cobalt);padding:1px 0;color:var(--ink)}
+  .links a:hover{background:var(--butter)}
+  .reel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+  .reel figure{margin:0;border:1.5px solid var(--rule);background:#EFEDE3}
+  .reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+  .reel figcaption{font-family:var(--f-mono);font-size:10.5px;line-height:1.35;padding:7px 8px;border-top:1.5px solid var(--rule)}
+  .reel figcaption b{color:var(--cobalt);font-weight:500}
+  .note{font-family:var(--f-mono);font-size:11.5px;line-height:1.5;opacity:.7;margin-top:14px}
+  .samples-sec{border-bottom:2px solid var(--rule);padding:48px 0 34px;background:#F4F2E8}
+  .samples-sec .wrap{max-width:1180px;margin:0 auto;padding:0 26px}
+  .samples-sec .grp{font-family:var(--f-mono);font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 10px;padding-bottom:6px;border-bottom:1.5px solid var(--rule)}
+  .samples-sec .grp:first-of-type{margin-top:18px}
+  .samples-sec .grp b{color:var(--cobalt);font-weight:500}
+  .samples-sec .reel{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){.samples-sec .reel{grid-template-columns:1fr 1fr}}
+  @media (max-width:700px){.reel{grid-template-columns:1fr 1fr}}
+</style></head>
+<body>
+
+<div class="rail">
+  <div class="wrap">
+    <div class="id">CHRISTINE F.S<span>/</span> PORTFOLIO</div>
+    <div class="mono">THINKING HACK EDUCATION · KING SEBASTIAN</div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-left">
+      <div>
+        <p class="kicker"><b>OPEN TO WORK</b> &nbsp;remote · full-time, part-time or contract</p>
+        <h1>I build it,<br><span class="stroke">film it,</span> <span class="co">write it</span><span class="blink" aria-hidden="true"></span></h1>
+        <p class="hero-sub">I'm Chrissy — founder of Thinking Hack Education and King Sebastian. I build web apps, produce video, write copy and keep the servers running. <em>Everything below is live and clickable</em> — open it and judge for yourself.</p>
+      </div>
+      <dl class="hero-fields">
+        <div class="field"><dt>Based</dt><dd>Singapore · UTC+8 · remote</dd></div>
+        <div class="field"><dt>Reply time</dt><dd>Same day</dd></div>
+        <div class="field"><dt>Contact</dt><dd><a href="mailto:christinefrancessebastian@gmail.com" style="text-decoration:none;border-bottom:1.5px solid var(--cobalt)">christinefrancessebastian@gmail.com</a></dd></div>
+      </dl>
+    </div>
+    <div class="hero-right" aria-hidden="true">
+      <div class="stamp"><span>Portfolio</span></div>
+      <span class="hero-tag">OPEN FOR WORK</span>
+      <figure class="photo" style="margin:0">
+        <div class="ascii" style="font-size:clamp(22px,4vw,44px);font-weight:900;font-stretch:112%;color:var(--butter);letter-spacing:-.02em">C.F.S<br><span style="font-size:.32em;font-weight:500;letter-spacing:.14em">THINKING HACK</span></div>
+        <figcaption>PHOTO ON REQUEST<br>SUBJECT IS BUSY SHIPPING</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<section class="roles" aria-label="Choose the role you are hiring for">
+  <div class="wrap">
+    <div class="ask">
+      <p>What do you need done?</p>
+      <p class="mono">PICK A ROLE — THE FILE REORDERS ITSELF</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Roles">
+      <button class="tab" data-role="all" aria-pressed="true">Everything</button>
+      <button class="tab" data-role="builder" aria-pressed="false">Full-stack &amp; AI</button>
+      <button class="tab" data-role="maker" aria-pressed="false">Video &amp; Content</button>
+      <button class="tab" data-role="writer" aria-pressed="false">Writing &amp; Research</button>
+      <button class="tab" data-role="operator" aria-pressed="false">Ops &amp; Automation</button>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="exhibits wrap" aria-labelledby="ex-head">
+    <div class="sec-head">
+      <h2 id="ex-head">Exhibits<br>of work</h2>
+      <p>No made-up logos and no stock claims. Each exhibit is something I've actually shipped, with the receipt attached. <span id="count">Showing 8 of 8.</span></p>
+    </div>
+    <div id="list">
+
+      <article class="exhibit" data-roles="builder operator">
+        <div class="no">01<i></i></div>
+        <div>
+          <h3>Live products you can open right now</h3>
+          <p class="desc">Eleven sites I built and shipped — education, AI courses, a 3D vocabulary game, exam notes, English tools. All live on Vercel, all checked working today.</p>
+          <div class="links">
+            <a href="https://thinking-hack.vercel.app/" target="_blank" rel="noopener">thinking-hack.vercel.app</a>
+            <a href="https://thinking-hack-education.vercel.app/" target="_blank" rel="noopener">thinking-hack-education</a>
+            <a href="https://thinking-hack-solutions.vercel.app/" target="_blank" rel="noopener">thinking-hack-solutions</a>
+            <a href="https://thinkai-build.vercel.app/" target="_blank" rel="noopener">thinkai-build</a>
+            <a href="https://thinkai-starter.vercel.app/" target="_blank" rel="noopener">thinkai-starter</a>
+            <a href="https://vocabobby.vercel.app" target="_blank" rel="noopener">vocabobby</a>
+            <a href="https://the-anywhere.vercel.app/" target="_blank" rel="noopener">the-anywhere</a>
+            <a href="https://bedrock-english.vercel.app/" target="_blank" rel="noopener">bedrock-english</a>
+            <a href="https://essaylab-sg.vercel.app" target="_blank" rel="noopener">essaylab-sg</a>
+            <a href="https://wordwise-compass.vercel.app/" target="_blank" rel="noopener">wordwise-compass</a>
+            <a href="https://thinking-hack-exam-notes.vercel.app/" target="_blank" rel="noopener">exam-notes</a>
+          </div>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — 11/11 returned HTTP 200 on 25 Dec 2026. Built, deployed and verified from the command line.</div>
+          <div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">3D</span><span class="tag">Design</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="builder writer">
+        <div class="no">02<i></i></div>
+        <div>
+          <h3>Courses and learning products, end to end</h3>
+          <p class="desc">The "Build with AI" course grew into a 14-module, 66-lesson, 70-question ladder from beginner to expert, with level badges, quizzes and a completion record. Plus exam notes, a 3D vocab game and English tools.</p>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — 14 modules · 66 lessons · 70 quiz questions · 4 levels; 19 tests passing; shipped on a reviewed branch.</div>
+          <div class="tags"><span class="tag">Curriculum</span><span class="tag">Quizzes</span><span class="tag">UX</span><span class="tag">Tests</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="maker">
+        <div class="no">03<i></i></div>
+        <div>
+          <h3>Video that gets watched</h3>
+          <p class="desc">Short-form documentary, faceless shorts, UGC-style product ads and reel edits. Script, voice, visuals, captions, sound and export — hook first, packaging decided before the first frame.</p>
+          <div class="reel">
+            <figure><video controls preload="metadata" poster="media/covers/ugc_demo_cover.jpg" src="media/ugc_demo.mp4"></video><figcaption><b>UGC ad</b> · 24s · hook, voiceover, captions, price reveal</figcaption></figure>
+            <figure><video controls preload="metadata" poster="media/covers/faceless_short_demo_cover.jpg" src="media/faceless_short_demo.mp4"></video><figcaption><b>Faceless short</b> · 24s · MH370 docu-style</figcaption></figure>
+            <figure><video controls preload="metadata" poster="media/covers/captions_edit_demo_cover.jpg" src="media/captions_edit_demo.mp4"></video><figcaption><b>Reel edit</b> · 23s · captions, zoom cuts, sound design</figcaption></figure>
+          </div>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — 1080×1920, 30 fps, H.264/AAC, loudness-normalised, voice checked against script at 0.99 match. Two narrated films: "The Ice Wall" (58s) and "Bermuda Triangle" (49s), fact-checked.</div>
+          <div class="tags"><span class="tag">ffmpeg</span><span class="tag">Manim</span><span class="tag">TTS</span><span class="tag">Captions</span><span class="tag">Shorts</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="writer maker">
+        <div class="no">04<i></i></div>
+        <div>
+          <h3>Copy and proposals that get replies</h3>
+          <p class="desc">Proposals under 120 words with one specific first line, one proof and one question. Landing-page copy, course copy, captions, email sequences — plain English, no filler.</p>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — 10 tailored job applications written and sent in a single day, all verified in the Sent folder; a reusable kit of 4 proposal templates and 14 rules.</div>
+          <div class="tags"><span class="tag">Copywriting</span><span class="tag">Proposals</span><span class="tag">Email</span><span class="tag">Captions</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="writer operator">
+        <div class="no">05<i></i></div>
+        <div>
+          <h3>Research you can check</h3>
+          <p class="desc">Live web research with sources, competitor and price checks, document-to-action extraction, meeting notes turned into tickets. Says "I checked and it's not there" only when it's proven.</p>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — 54 live paid gigs found across 5 sources with 59/60 links verified HTTP 200; scripts fact-checked against Wikipedia, NOAA and primary sources.</div>
+          <div class="tags"><span class="tag">Web research</span><span class="tag">Citations</span><span class="tag">Competitor watch</span><span class="tag">Docs</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="operator builder">
+        <div class="no">06<i></i></div>
+        <div>
+          <h3>Automation and ops that stay up</h3>
+          <p class="desc">Servers provisioned and monitored, services that survive a reboot, scheduled jobs that report back instead of going silent, browser automation that logs in, clicks and saves screenshots as evidence.</p>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — Thinking Hack HQ dashboard running as a systemd service on a VPS behind Tailscale; a fan-out sweep that harvested 54 gigs in 38 minutes; 10 applications sent through a logged-in browser and verified.</div>
+          <div class="tags"><span class="tag">Linux</span><span class="tag">systemd</span><span class="tag">Cron</span><span class="tag">Playwright</span><span class="tag">Tailscale</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="builder operator">
+        <div class="no">07<i></i></div>
+        <div>
+          <h3>AI tooling wired into real workflows</h3>
+          <p class="desc">Integrations that let AI tools use browsers, email, GitHub, Stripe, Google Workspace and a password vault — without ever asking for a password in chat. Parallel jobs for big briefs, one answer at the end.</p>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — MCP servers installed and configured across desktop and server; OAuth device-flow approvals handled; credentials kept in a vault and filled on the page, never pasted in chat.</div>
+          <div class="tags"><span class="tag">MCP</span><span class="tag">OAuth</span><span class="tag">Vault</span><span class="tag">Integrations</span></div>
+        </div>
+      </article>
+
+      <article class="exhibit" data-roles="builder">
+        <div class="no">08<i></i></div>
+        <div>
+          <h3>Full-stack engineering, tested before hand-off</h3>
+          <p class="desc">Python and TypeScript, FastAPI and React, APIs, databases, auth, deploys. Tests before fixes, smallest safe change, a git history a human can read, and a written note of what changed.</p>
+        </div>
+        <div class="side">
+          <div class="receipt"><b>RECEIPT</b> — test suites run green before every hand-off; fuzz and gameplay checks on a 3D game; root-cause debugging before edits; PR-style branches with reviewable diffs.</div>
+          <div class="tags"><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Git</span><span class="tag">TDD</span></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">Every exhibit here was planned, briefed and checked by me — built, edited and researched end to end, and signed off before anything ships.</p>
+  </section>
+
+  <section class="samples-sec" id="samples" aria-labelledby="sm-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="sm-head">Samples,<br>press play</h2>
+        <p>Actual clips I made end to end — script, voice, visuals, captions, sound, export. Every one is 9:16, 1080×1920 and cut for the feed. No stock reels, no templates.</p>
+      </div>
+
+      <p class="grp"><b>01</b> · Product &amp; local business ads — spec mock-ups</p>
+      <div class="reel">
+        <figure><video controls preload="metadata" poster="media/covers/ugc_demo_cover.jpg" src="media/ugc_demo.mp4"></video><figcaption><b>Barber UGC ad</b> · 24s · hook, voiceover, captions, £25→£12 price reveal</figcaption></figure>
+        <figure><video controls preload="metadata" poster="media/covers/sun_salt_sample_cover.jpg" src="media/samples/sun_salt_sample.mp4"></video><figcaption><b>Sun &amp; Salt (Chorley)</b> · 17s · "this is Chorley's most copied dish"</figcaption></figure>
+        <figure><video controls preload="metadata" poster="media/covers/roandi_sample_cover.jpg" src="media/samples/roandi_sample.mp4"></video><figcaption><b>Róandi</b> · 18s · food hook, captions, CTA end card</figcaption></figure>
+        <figure><video controls preload="metadata" poster="media/covers/allyouknead_sample_cover.jpg" src="media/samples/allyouknead_sample.mp4"></video><figcaption><b>All You Knead</b> · 18s · local bakery mock-up</figcaption></figure>
+      </div>
+
+      <p class="grp"><b>02</b> · Faceless, narrated &amp; edits</p>
+      <div class="reel">
+        <figure><video controls preload="metadata" poster="media/covers/faceless_short_demo_cover.jpg" src="media/faceless_short_demo.mp4"></video><figcaption><b>Faceless short (MH370)</b> · 24s · docu-style, AI voice, maps</figcaption></figure>
+        <figure><video controls preload="metadata" poster="media/covers/captions_edit_demo_cover.jpg" src="media/captions_edit_demo.mp4"></video><figcaption><b>Reel edit (1987 TV hijack)</b> · 23s · captions, zoom cuts, sound design</figcaption></figure>
+        <figure><video controls preload="metadata" poster="media/covers/icewall_cover.jpg" src="media/icewall_t2v.mp4"></video><figcaption><b>The Ice Wall</b> · 58s · narrated documentary short, fact-checked</figcaption></figure>
+        <figure><video controls preload="metadata" poster="media/covers/bermuda_cover.jpg" src="media/bermuda_sva.mp4"></video><figcaption><b>Bermuda Triangle</b> · 49s · narrated documentary short, fact-checked</figcaption></figure>
+      </div>
+
+      <p class="note">Want a sample made for your product or brand before you hire? Send the link — I'll cut a 15–20s one and send it back, no charge.</p>
+    </div>
+  </section>
+
+  <section class="manifest" aria-labelledby="mf-head">
+    <div class="wrap">
+      <div>
+        <h2 id="mf-head">The<br>manifest</h2>
+        <p class="lede">What I can pick up on day one. Pick any line and <mark>ask me to do it as a paid test</mark> — that's the whole interview.</p>
+      </div>
+      <div class="inv">
+        <div>
+          <h4>Build &amp; ship</h4>
+          <ul>
+            <li>Full-stack apps, APIs, landing pages</li>
+            <li>Browser automation &amp; QA with evidence</li>
+            <li>Git, PRs, code review, refactors</li>
+            <li>TDD and root-cause debugging</li>
+            <li>Deploys &amp; uptime checks</li>
+          </ul>
+          <h4>Research &amp; analyze</h4>
+          <ul>
+            <li>Cited web research and briefs</li>
+            <li>Competitor &amp; news monitoring</li>
+            <li>Document-to-action extraction</li>
+            <li>Meeting notes to tickets</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Make &amp; publish</h4>
+          <ul>
+            <li>Narrated video, shorts, explainers</li>
+            <li>UGC-style product ads</li>
+            <li>Infographics, diagrams, decks</li>
+            <li>Podcast &amp; YouTube repurposing</li>
+            <li>Social posting and captions</li>
+          </ul>
+          <h4>Run &amp; connect</h4>
+          <ul>
+            <li>Linux servers, cron, background jobs</li>
+            <li>Gmail, Calendar, Drive, Sheets, Docs</li>
+            <li>Stripe, GitHub, X, Telegram, Obsidian</li>
+            <li>Vault logins, credentials, integrations</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="closer" aria-labelledby="cta-head">
+  <div class="wrap">
+    <div>
+      <h2 id="cta-head">Give me a task,<span>not an interview.</span></h2>
+      <div class="cta-row">
+        <a class="cta" href="mailto:christinefrancessebastian@gmail.com?subject=You%27re%20hired">Email me</a>
+        <a class="cta alt" href="Christine-Sebastian-CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <a class="mail" href="https://github.com/chrissyseb" target="_blank" rel="noopener">github.com/chrissyseb</a>
+      </div>
+    </div>
+    <dl class="terms">
+      <div class="term"><dt>Rates</dt><dd>Introductory rates for the first few jobs; fixed-price or hourly, agreed before work starts. Nothing costs money without your say-so.</dd></div>
+      <div class="term"><dt>Turnaround</dt><dd>First version or first milestone within 24 hours on small jobs; revisions included until it's right.</dd></div>
+      <div class="term"><dt>Working hours</dt><dd>UK time, flexible overlap with US and Asia. Replies stay short; long jobs run in the background and report back.</dd></div>
+      <div class="term"><dt>References</dt><dd>My record. Every claim above is something you can watch me do, live, in a browser tab.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>CHRISTINE F.S — THINKING HACK EDUCATION · KING SEBASTIAN · <a href="https://github.com/chrissyseb" target="_blank" rel="noopener">GITHUB</a></span>
+    <span>Portfolio · every link checked 25 Dec 2026 · built and maintained by Christine F.S</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab');
+  var items = document.querySelectorAll('.exhibit');
+  var countEl = document.getElementById('count');
+
+  function apply(role){
+    var shown = 0, first = true;
+    items.forEach(function(el){
+      var roles = (el.getAttribute('data-roles') || '').split(/\s+/);
+      var match = role === 'all' || roles.indexOf(role) !== -1;
+      el.classList.toggle('hide', !match);
+      el.classList.toggle('hl', match && role !== 'all' && first);
+      if (match) {
+        el.style.transitionDelay = (shown * 35) + 'ms';
+        shown++; first = false;
+      } else {
+        el.style.transitionDelay = '0ms';
+      }
+    });
+    countEl.textContent = 'Showing ' + shown + ' of ' + items.length + '.';
+    countEl.classList.add('flash');
+    setTimeout(function(){ countEl.classList.remove('flash'); }, 260);
+  }
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.setAttribute('aria-pressed', 'false'); });
+      tab.setAttribute('aria-pressed', 'true');
+      apply(tab.getAttribute('data-role'));
+    });
+  });
+
+  apply('all');
+})();
+</script>
+</body>
+</html>
